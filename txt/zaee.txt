@@ -1,0 +1,20 @@
+... your homework. (TO DO) (Maak je huiswerk.):::do
+... quiet! (TO BE) (Wees stil!):::be
+Don't ... so fast. (TO WALK) (Loop niet zo snel.):::walk
+... the window, please. (TO OPEN) (Open het raam, alsjeblieft.):::open
+Don't ... your phone in class. (TO USE) (Gebruik je telefoon niet in de les.):::use
+... your hands before dinner. (TO WASH) (Was je handen voor het avondeten.):::wash
+Don't ... the door! (TO CLOSE) (Doe de deur niet dicht!):::close
+... carefully! (TO LISTEN) (Luister aandachtig!):::listen
+Don't ... late for school. (TO BE) (Wees niet te laat op school.):::be
+... your name here. (TO WRITE) (Schrijf je naam hier.):::write
+... your teacher. (TO HELP) (Help je leerkracht.):::help
+Don't ... in the classroom. (TO RUN) (Ren niet in de klas.):::run
+... your book. (TO READ) (Lees je boek.):::read
+Don't ... your food. (TO EAT) (Eet je eten niet.):::eat
+... your bag on the table. (TO PUT) (Zet je tas op de tafel.):::put
+Don't ... so loudly. (TO SPEAK) (Praat niet zo luid.):::speak
+... the exercise. (TO FINISH) (Maak de oefening af.):::finish
+Don't ... your keys. (TO FORGET) (Vergeet je sleutels niet.):::forget
+... your parents. (TO CALL) (Bel je ouders.):::call
+Don't ... the answer. (TO TELL) (Vertel het antwoord niet.):::tell
