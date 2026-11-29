@@ -20,11 +20,11 @@ wedijveren:::to compete
 een wedstrijd:::a competition
 schatten:::to estimate
 een schatting:::an estimate
-onderzoeken, bestuderen:::to examine
+onderzoeken, bestuderen:::to examine:TO E...
 een onderzoek:::an examination
 identificeren:::to identify
 de identificatie:::the identification
-onderzoeken:::to investigate
+onderzoeken:::to investigate:TO I...
 een onderzoek:::an investigation
 fotograferen:::to photograph
 een foto:::a photograph
