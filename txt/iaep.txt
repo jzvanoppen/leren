@@ -21,11 +21,11 @@ een wedstrijd:::a competition
 schatten:::to estimate
 een schatting:::an estimate
 onderzoeken, bestuderen:::to examine:TO E...
-een onderzoek:::an examination
+een onderzoek:::an examination:To E...
 identificeren:::to identify
 de identificatie:::the identification
 onderzoeken:::to investigate:TO I...
-een onderzoek:::an investigation
+een onderzoek:::an investigation:To I...
 fotograferen:::to photograph
 een foto:::a photograph
 fotografie:::photography
