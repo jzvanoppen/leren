@@ -20,3 +20,18 @@ Aangename kennismaking:::Nice to meet you
 Bedankt, Graag gedaan:::Thank you, You're welcome
 Het spijt me:::I'm sorry
 Alsjeblieft:::Here you are
+Kan je een geheim houden?:::Can you keep a secret?
+Kan hij koken?:::Can he cook?
+Kunnen ze een lied zingen?:::Can they sing a song?
+wie:::who
+wat:::what
+waar:::where
+waarom:::why
+wanneer:::when
+hoe:::how
+... has a new mobile phone?:::who
+... can you do at school?:::what
+... are you from?:::where
+... are you here?:::why
+... is the party?:::when
+... old are you?:::how
