@@ -1,53 +1,53 @@
-I ... played football yesterday. (TO PLAY):::played
-She ... visited her grandparents last week. (TO VISIT):::visited
-We ... went to France last summer. (TO GO):::went
-He ... bought a new bicycle yesterday. (TO BUY):::bought
-I ... did my homework after school. (TO DO):::did
-She ... watched a film last night. (TO WATCH):::watched
-We ... ate pizza yesterday. (TO EAT):::ate
-He ... got up at seven o'clock this morning. (TO GET UP):::got up
-My parents ... worked in the garden last weekend. (TO WORK):::worked
-The children ... played in the park yesterday. (TO PLAY):::played
-I ... visited my uncle last weekend. (TO VISIT):::visited
-She ... wrote a letter to her friend yesterday. (TO WRITE):::wrote
-They ... watched television last night. (TO WATCH):::watched
-He ... drank a glass of water. (TO DRINK):::drank
-We ... travelled to Spain last summer. (TO TRAVEL):::travelled
-My brother ... broke his phone yesterday. (TO BREAK):::broke
-I ... saw a beautiful bird in the garden. (TO SEE):::saw
-She ... studied English last night. (TO STUDY):::studied
-They ... made a cake for their mother. (TO MAKE):::made
-He ... took the bus to school yesterday. (TO TAKE):::took
-We ... played tennis last Saturday. (TO PLAY):::played
-My father ... drove to work this morning. (TO DRIVE):::drove
-I ... found my keys under the table. (TO FIND):::found
-She ... bought a new dress last week. (TO BUY):::bought
-The children ... swam in the swimming pool yesterday. (TO SWIM):::swam
-He ... forgot his homework at home. (TO FORGET):::forgot
-We ... visited a museum during our holiday. (TO VISIT):::visited
-I ... ate breakfast at seven o'clock. (TO EAT):::ate
-They ... went to the cinema last Friday. (TO GO):::went
-My sister ... sang a beautiful song at the party. (TO SING):::sang
-I ... cleaned my room yesterday. (TO CLEAN):::cleaned
-He ... slept for eight hours last night. (TO SLEEP):::slept
-They ... visited London last year. (TO VISIT):::visited
-She ... gave her brother a present. (TO GIVE):::gave
-We ... watched a football match on Sunday. (TO WATCH):::watched
-My mother ... cooked dinner yesterday. (TO COOK):::cooked
-I ... lost my wallet last week. (TO LOSE):::lost
-He ... ran five kilometres yesterday. (TO RUN):::ran
-The students ... learned a new lesson last Monday. (TO LEARN):::learned
-She ... wore a beautiful dress at the party. (TO WEAR):::wore
-We ... visited our friends last weekend. (TO VISIT):::visited
-My father ... bought a new car last month. (TO BUY):::bought
-I ... spoke to my teacher after class. (TO SPEAK):::spoke
-They ... built a sandcastle on the beach. (TO BUILD):::built
-He ... caught a big fish yesterday. (TO CATCH):::caught
-She ... danced at the school party. (TO DANCE):::danced
-We ... had breakfast together this morning. (TO HAVE):::had
-The dog ... ran through the garden. (TO RUN):::ran
-I ... read an interesting book last summer. (TO READ):::read
-My friends ... came to my house yesterday. (TO COME):::came
+I ... football yesterday. (TO PLAY):::played
+She ... her grandparents last week. (TO VISIT):::visited
+We ... to France last summer. (TO GO):::went
+He ... a new bicycle yesterday. (TO BUY):::bought
+I ... my homework after school. (TO DO):::did
+She ... a film last night. (TO WATCH):::watched
+We ... pizza yesterday. (TO EAT):::ate
+He ... at seven o'clock this morning. (TO GET UP):::got up
+My parents ... in the garden last weekend. (TO WORK):::worked
+The children ... in the park yesterday. (TO PLAY):::played
+I ... my uncle last weekend. (TO VISIT):::visited
+She ... a letter to her friend yesterday. (TO WRITE):::wrote
+They ... television last night. (TO WATCH):::watched
+He ... a glass of water. (TO DRINK):::drank
+We ... to Spain last summer. (TO TRAVEL):::travelled
+My brother ... his phone yesterday. (TO BREAK):::broke
+I ... a beautiful bird in the garden. (TO SEE):::saw
+She ... English last night. (TO STUDY):::studied
+They ... a cake for their mother. (TO MAKE):::made
+He ... the bus to school yesterday. (TO TAKE):::took
+We ... tennis last Saturday. (TO PLAY):::played
+My father ... to work this morning. (TO DRIVE):::drove
+I ... my keys under the table. (TO FIND):::found
+She ... a new dress last week. (TO BUY):::bought
+The children ... in the swimming pool yesterday. (TO SWIM):::swam
+He ... his homework at home. (TO FORGET):::forgot
+We ... a museum during our holiday. (TO VISIT):::visited
+I ... breakfast at seven o'clock. (TO EAT):::ate
+They ... to the cinema last Friday. (TO GO):::went
+My sister ... a beautiful song at the party. (TO SING):::sang
+I ... my room yesterday. (TO CLEAN):::cleaned
+He ... for eight hours last night. (TO SLEEP):::slept
+They ... London last year. (TO VISIT):::visited
+She ... her brother a present. (TO GIVE):::gave
+We ... a football match on Sunday. (TO WATCH):::watched
+My mother ... dinner yesterday. (TO COOK):::cooked
+I ... my wallet last week. (TO LOSE):::lost
+He ... five kilometres yesterday. (TO RUN):::ran
+The students ... a new lesson last Monday. (TO LEARN):::learned
+She ... a beautiful dress at the party. (TO WEAR):::wore
+We ... our friends last weekend. (TO VISIT):::visited
+My father ... a new car last month. (TO BUY):::bought
+I ... to my teacher after class. (TO SPEAK):::spoke
+They ... a sandcastle on the beach. (TO BUILD):::built
+He ... a big fish yesterday. (TO CATCH):::caught
+She ... at the school party. (TO DANCE):::danced
+We ... breakfast together this morning. (TO HAVE):::had
+The dog ... through the garden. (TO RUN):::ran
+I ... an interesting book last summer. (TO READ):::read
+My friends ... to my house yesterday. (TO COME):::came
 I ... a delicious pizza yesterday. (TO EAT):::ate
 She ... a beautiful song at the concert. (TO SING):::sang
 We ... to London last summer. (TO GO):::went
