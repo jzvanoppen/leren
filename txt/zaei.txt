@@ -1,0 +1,21 @@
+beneden:::downstairs
+een living/een woonkamer:::a living room
+een eetkamer:::a dining room
+een keuken:::a kitchen
+een bijkeuken:::a utility room
+een badkamer:::a bathroom
+een bad:::a bath
+een douche:::a shower
+een lavabo:::a washbasin
+een toilet:::a toilet
+een slaapkamer:::a bedroom
+een tuin:::a garden
+een balkon:::a balcony
+een garage:::a garage
+een muur:::a wall
+een plafond:::a ceiling
+een raam:::a window
+een voordeur:::a front door
+een hal:::a hall
+een huis:::a house
+een flat/een appartement:::a flat/an apartment
