@@ -1,0 +1,21 @@
+adembenemend:::amazing
+mooi:::beautiful
+prachtig:::lovely
+prachtig:::wonderful
+rommelig:::messy
+opgeruimd/net:::tidy
+comfortabel:::comfortable
+ruim:::good-sized
+reusachtig:::huge
+groot:::large
+klein:::small
+modern:::modern
+oud:::old
+ouderwets:::old-fashioned
+antiek:::antique
+klassiek (traditioneel):::traditional
+het gelijkvloers/de begane grond:::the ground floor
+de eerste verdieping:::the first floor
+de tweede verdieping:::the second floor
+de bovenste verdieping:::the top floor
+boven:::upstairs
