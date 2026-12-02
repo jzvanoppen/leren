@@ -20,6 +20,7 @@ een stoel:::a chair
 een bureau:::a desk
 een kapstok:::a coat rack
 een kleerkast:::a wardrobe
+
 een kussen (bed):::a pillow
 een kussen (zetel):::a cushion
 een laken:::a sheet
