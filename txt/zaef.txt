@@ -1,0 +1,83 @@
+boven:::above
+onder:::under
+achter:::behind
+voor:::in front of
+tussen:::between
+links:::on the left
+rechts:::on the right
+links van:::to the left of
+rechts van:::to the right of
+
+de meubels:::the furniture
+een (boeken)plank:::a (book) shelf
+een boekenkast:::a bookcase
+een eenpersoonsbed:::a single bed
+een tweepersoonsbed:::a double bed
+een stapelbed:::a bunk bed
+een nachtkastje:::a bedside table
+een fauteuil:::an armchair
+een stoel:::a chair
+een bureau:::a desk
+een kapstok:::a coat rack
+een kleerkast:::a wardrobe
+een kussen (bed):::a pillow
+een kussen (zetel):::a cushion
+een laken:::a sheet
+een deken:::a blanket
+een donsdeken:::a duvet
+een poster:::a poster
+een fotokader:::a frame
+een gordijn:::a curtain
+een vuilnisbak:::a waste bin
+een tv:::a television / a TV
+een klok:::a clock
+een tapijt:::a carpet
+een lamp:::a lamp
+de kleding:::the clothes
+een pet:::a cap
+een vaatwasser:::a dishwasher
+een wasmachine:::a washing machine
+
+adembenemend:::amazing
+mooi:::beautiful
+prachtig:::lovely
+prachtig:::wonderful
+rommelig:::messy
+opgeruimd/net:::tidy
+comfortabel:::comfortable
+ruim:::good-sized
+reusachtig:::huge
+groot:::large
+klein:::small
+modern:::modern
+oud:::old
+ouderwets:::old-fashioned
+antiek:::antique
+klassiek (traditioneel):::traditional
+
+het gelijkvloers/de begane grond:::the ground floor
+de eerste verdieping:::the first floor
+de tweede verdieping:::the second floor
+de bovenste verdieping:::the top floor
+boven:::upstairs
+beneden:::downstairs
+een living/een woonkamer:::a living room
+een eetkamer:::a dining room
+een keuken:::a kitchen
+een bijkeuken:::a utility room
+een badkamer:::a bathroom
+een bad:::a bath
+een douche:::a shower
+een lavabo:::a washbasin
+een toilet:::a toilet
+een slaapkamer:::a bedroom
+een tuin:::a garden
+een balkon:::a balcony
+een garage:::a garage
+een muur:::a wall
+een plafond:::a ceiling
+een raam:::a window
+een voordeur:::a front door
+een hal:::a hall
+een huis:::a house
+een flat/een appartement:::a flat/an apartment
