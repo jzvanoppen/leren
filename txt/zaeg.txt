@@ -1,0 +1,17 @@
+een kussen (bed):::a pillow
+een kussen (zetel):::a cushion
+een laken:::a sheet
+een deken:::a blanket
+een donsdeken:::a duvet
+een poster:::a poster
+een fotokader:::a frame
+een gordijn:::a curtain
+een vuilnisbak:::a waste bin
+een tv:::a television
+een klok:::a clock
+een tapijt:::a carpet
+een lamp:::a lamp
+de kleding:::the clothes
+een pet:::a cap
+een vaatwasser:::a dishwasher
+een wasmachine:::a washing machine
