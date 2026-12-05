@@ -1,11 +1,5 @@
-zaterdag:::Saturday:::
-donderdag:::Thursday:::
-fysica:::physics:::
-een wetenschapslokaal:::a science lab:::
-schrijven:::to write:::
-een bibliotheek:::a library:::
-sport beoefenen:::to do sports:::
-schilderen:::to paint:::
-een boek lenen:::to borrow a book:::
-boeken lezen:::to read books:::
-een leraarskamer:::a staff room:::
+Het is recht voor u.:::C'est droit devant vous.:::
+het pakje:::le paquet:::
+Vragen we het?:::On demande?:::
+Oh, verdorie, vergeten.:::Oh zut, j'ai oublié.:::
+de reep:::la tablette:::
