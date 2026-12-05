@@ -3,3 +3,10 @@ het pakje:::le paquet:::
 Vragen we het?:::On demande?:::
 Oh, verdorie, vergeten.:::Oh zut, j'ai oublié.:::
 de reep:::la tablette:::
+de framboos:::la framboise:::
+de komkommer:::le concombre:::
+de ui:::l'oignon:::
+de sla:::la laitue:::
+de peer:::la poire:::
+de druif:::le raisin:::
+de sperzieboon:::le haricot vert:::
