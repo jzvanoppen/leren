@@ -10,3 +10,10 @@ de sla:::la laitue:::
 de peer:::la poire:::
 de druif:::le raisin:::
 de sperzieboon:::le haricot vert:::
+de kruidenierwinkel:::l'épicerie:::
+het winkelkarretje:::le caddie:::
+de worst:::la saucisse:::
+de hamburger:::le hamburger:::HB
+de salami:::le salami:::
+de koffie:::le café:::
+de biefstuk:::le bifteck:::
