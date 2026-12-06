@@ -17,3 +17,6 @@ de hamburger:::le hamburger:::HB
 de salami:::le salami:::
 de koffie:::le café:::
 de biefstuk:::le bifteck:::
+zonnebaden:::prendre un bain de soleil:::
+beachvolley spelen:::jouer au beachvolley:::
+aan boomklimmen doen:::faire de l'accrobranche:::
