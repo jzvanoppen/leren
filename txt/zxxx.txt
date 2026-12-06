@@ -24,3 +24,7 @@ het weerbericht:::la météo:::
 de regenjas:::l'imperméable:::
 de wolk:::le nuage:::
 de hagel:::la grêle:::
+aankondigen:::annoncer:::
+Het regent:::Il fait pluvieux:::
+Waar is het?:::C'est où?:::
+vriezen:::geler:::
