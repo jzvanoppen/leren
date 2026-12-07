@@ -1,30 +1,12 @@
-Het is recht voor u.:::C'est droit devant vous.:::
-het pakje:::le paquet:::
-Vragen we het?:::On demande?:::
-Oh, verdorie, vergeten.:::Oh zut, j'ai oublié.:::
-de reep:::la tablette:::
-de framboos:::la framboise:::
-de komkommer:::le concombre:::
-de ui:::l'oignon:::
-de sla:::la laitue:::
-de peer:::la poire:::
-de druif:::le raisin:::
-de sperzieboon:::le haricot vert:::
-de kruidenierwinkel:::l'épicerie:::
-het winkelkarretje:::le caddie:::
-de worst:::la saucisse:::
-de hamburger:::le hamburger:::HB
-de salami:::le salami:::
-de koffie:::le café:::
-de biefstuk:::le bifteck:::
-zonnebaden:::prendre un bain de soleil:::
-beachvolley spelen:::jouer au beachvolley:::
-aan boomklimmen doen:::faire de l'accrobranche:::
-het weerbericht:::la météo:::
-de regenjas:::l'imperméable:::
-de wolk:::le nuage:::
-de hagel:::la grêle:::
-aankondigen:::annoncer:::
-Het regent:::Il fait pluvieux:::
-Waar is het?:::C'est où?:::
-vriezen:::geler:::
+de worst:::la saucisse:::::
+de regenjas:::l'imperméable:::::
+de druif:::le raisin:::::
+Het is recht voor u.:::C'est droit devant vous.:::::
+de kruidenierwinkel:::l'épicerie:::::
+het pakje:::le paquet:::::
+de hamburger:::le hamburger:::::HB
+de sla:::la laitue:::::
+aan boomklimmen doen:::faire de l'accrobranche:::::
+Vragen we het?:::On demande?:::::
+zonnebaden:::prendre un bain de soleil:::::
+de druif:::le raisin:::::
