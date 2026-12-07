@@ -1,0 +1,33 @@
+un boucher (een slager):::une bouchère
+un boulanger (een bakker):::une boulangère
+un acteur (een acteur):::une actrice
+un directeur (een directeur):::une directrice
+un chanteur (een zanger):::une chanteuse
+un coiffeur (een kapper):::une coiffeuse
+un danseur (een danser):::une danseuse
+un vendeur (een verkoper):::une vendeuse
+un champion (een kampioen):::une championne
+un sportif (een sportieveling):::une sportive
+un artiste (een artiest):::une artiste
+un collègue (een collega):::une collègue
+un élève (een leerling):::une élève
+un enfant (een kind):::une enfant
+un prof (een leraar):::une prof
+un frère (een broer):::une soeur
+un frère jumeau (een tweelingbroer):::une soeur jumelle
+un garçon (een jongen):::une fille
+un beau-frère (een schoonbroer / stiefbroer):::une belle-soeur
+un demi-frère (een halfbroer):::une demi-soeur
+un fils (een zoon):::une fille
+un beau-fils (een schoonzoon / stiefzoon):::une belle-fille
+un petit-fils (een kleinzoon):::une petite-fille
+un père (een vader / papa):::une mère
+un beau-père (een schoonvader / stiefvader):::une belle-mère
+un grand-père (een grootvader):::une grand-mère
+un homme (een man):::une femme
+un monsieur (een heer):::une dame
+Monsieur (Meneer):::Madame
+un mari (een echtgenoot):::une femme
+un oncle (een oom):::une tante
+un copain (een vriend):::une copine
+des jumeaux (een tweeling):::des jumelles
