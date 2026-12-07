@@ -1,0 +1,11 @@
+un bras (een arm):::des bras
+un fils (een zoon):::des fils
+un nez (een neus):::des nez
+un prix (een prijs):::des prix
+un bureau (een bureau):::des bureaux
+un gâteau (een taart):::des gâteaux
+un tableau (een schilderij):::des tableaux
+un animal (een dier):::des animaux
+un cheval (een paard):::des chevaux
+un cheveu (een haar):::des cheveux
+un jeu (een spel):::des jeux
