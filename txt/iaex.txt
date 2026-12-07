@@ -1,0 +1,14 @@
+nee:::non
+ja:::oui
+jawel:::si
+ik ook:::moi aussi
+ik niet:::moi pas
+ik ook niet:::moi non plus
+ik wel:::moi si
+helemaal niet:::pas du tout
+niet echt:::pas vraiment
+nog niet:::pas encore
+voor mij ook:::pour moi aussi
+voor mij niet:::pour moi pas
+voor mij ook niet:::pour moi non plus
+voor mij wel:::pour moi si
