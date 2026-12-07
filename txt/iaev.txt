@@ -1,0 +1,19 @@
+iets:::quelque chose
+alles:::tout
+iemand:::quelqu'un
+iedereen:::tout le monde
+niemand:::ne personne
+niets:::ne - rien
+altijd:::toujours
+nooit:::ne - jamais
+soms:::parfois
+al:::déjà
+niets:::rien
+nog niet:::ne - pas encore
+nog:::encore
+geen meer:::ne - plus
+ergens:::quelque part
+nergens:::ne - nulle part
+of:::ou
+en:::et
+noch ... noch ...:::ni - ni -
