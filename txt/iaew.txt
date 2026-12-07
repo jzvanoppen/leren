@@ -1,0 +1,22 @@
+Tu veux manger IETS?:::quelque chose
+Vous avez ALLES préparé?:::tout
+Tu vois IEMAND dans la rue?:::quelqu'un
+IEDEREEN a pris un dessert?:::tout le monde
+Elle est ALTIJD en retard?:::toujours
+Tu fais SOMS du sport?:::parfois
+Le bébé dort AL?:::déjà
+Vous voulez NOG des frites?:::encore
+Tu vas ERGENS ce soir?:::quelque part
+Tu veux du café OF du thé?:::ou
+Tu as bu du vin EN de la bière?:::et
+Non, je NE veux NIETS manger.:::rien
+Non, nous N'avons NIETS préparé.:::rien
+Non, je NE vois NIEMAND dans la rue.:::personne
+Non, NIEMAND N'a pris de dessert.:::personne
+Non, elle N'est NOOIT en retard.:::jamais
+Non, je NE fais NOOIT de sport.:::jamais
+Non, le bébé NE dort NOG NIET.:::pas encore
+Non, nous NE voulons GEEN MEER de frites.:::plus
+Non, je NE vais NERGENS ce soir.:::nulle part
+Je NE veux NOCH café NOCH thé.:::ni - ni -
+Je N'AI bu NOCH vin NOCH bière.:::ni - ni -
