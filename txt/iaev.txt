@@ -8,7 +8,6 @@ altijd:::toujours
 nooit:::ne jamais
 soms:::parfois
 al:::déjà
-niets:::rien
 nog niet:::ne pas encore
 nog:::encore
 geen meer:::ne plus
