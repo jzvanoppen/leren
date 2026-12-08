@@ -1,7 +1,7 @@
 adembenemend:::amazing
 mooi:::beautiful
-prachtig:::lovely
-prachtig:::wonderful
+prachtig:::lovely:L...
+prachtig:::wonderful:W...
 rommelig:::messy
 opgeruimd/net:::tidy
 comfortabel:::comfortable
