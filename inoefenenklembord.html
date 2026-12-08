@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Woordjes Oefenen</title>
+  <link rel="icon" type="image/png" href="img/favicon_F56565_192.png">
+  <link rel="apple-touch-icon" href="img/favicon_F56565_192.png">
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("itEiyMbJypwkic8kJ");
+    })();
+  </script>
+
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:24px auto;padding:0 12px}
+    input,select,button{font-size:1rem;padding:8px;margin:6px 0}
+    #quiz{display:none;margin-top:16px}
+    .big{font-size:1.25rem}
+    #resultaat{margin-top:8px}
+    table,th,td{border:1px solid #444;border-collapse:collapse;padding:6px}
+    th{background:#f0f0f0}
+    .correct{color:green}
+    .wrong{color:red}
+    .hint{font-style:italic;color:#333}
+    .inline{display:inline-block;margin-right:8px}
+  </style>
+</head>
+<body>
+<h1>Woordjes Oefenen</h1>
+
+<label class="inline">Bestandsnaam (4 tekens):</label>
+<input id="fileInput" maxlength="4" placeholder="bv. iaab" />
+<br>
+<label class="inline">Hoeveel woorden oefenen?</label>
+<select id="limietSelect">
+  <option value="0">Alles</option>
+  <option value="2">2</option>
+  <option value="5">5</option>
+  <option value="10">10</option>
+  <option value="15">15</option>
+  <option value="20">20</option>
+  <option value="25">25</option>
+</select>
+<br>
+
+<label class="inline">Uitspraak:</label>
+<select id="ttsSelect">
+  <option value="none">Geen audio</option>
+  <option value="fr">Frans</option>
+  <option value="en">Engels</option>
+</select>
+<br>
+
+<button id="startBtn" type="button" onclick="loadFile()">Start Oefenen</button>
+
+<div id="quiz" aria-live="polite">
+  <p class="big" id="vraagNL"></p>
+  <input id="antwoord" placeholder="Typ hier de vertaling en druk Enter" autocomplete="off" />
+  <button id="controleerBtn" type="button">Controleer</button>
+  <p id="resultaat"></p>
+  <p id="score" class="hint"></p>
+  <div id="einde" style="display:none;margin-top:12px"></div>
+</div>
+
+<h2>Overzicht Tekstbestanden</h2>
+<table id="overzicht">
+    <tr><th>Bestand</th><th>Aantal</th><th>Beschrijving</th></tr>
+    <tr><td>iwfr</td><td id="iwfr-count">?</td><td style="color: red;"><b>Samenvattende lijst woorden FRANS</b></td></tr>
+    <tr><td>iwwf</td><td id="iwwf-count">?</td><td style="color: red;"><b>Samenvattende lijst werkwoorden FRANS</b></td></tr>
+    <tr><td>zwfr</td><td id="zwfr-count">?</td><td style="color: red;"><b>Samenvattende lijst woorden FRANS</b></td></tr>
+    <tr><td>zwwf</td><td id="zwwf-count">?</td><td style="color: red;"><b>Samenvattende lijst werwoorden FRANS</b></td></tr>
+    <tr><td>iabq</td><td id="iabq-count">?</td><td style="color: blue;">Chemische elementen KERST 2025-2026</td></tr>
+    <tr><td>iabr</td><td id="iabr-count">?</td><td style="color: blue;">Chemische elementen volledig</td></tr>
+    <tr><td>iabs</td><td id="iabs-count">?</td><td style="color: blue;">Griekse telwoorden</td></tr>
+    <tr><td>ixxx</td><td id="ixxx-count">?</td><td style="color: orange;">i sandbox</td></tr>
+    <tr><td>zxxx</td><td id="zxxx-count">?</td><td style="color: orange;">z sandbox</td></tr>
+    <tr><td>rxxx</td><td id="rxxx-count">?</td><td style="color: orange;">r sandbox</td></tr>
+    <tr><td>fsim</td><td id="fsim-count">?</td><td style="color: green;">Futur simple</td></tr>
+    <tr><td>fpro</td><td id="fpro-count">?</td><td style="color: green;">Futur proche</td></tr>
+    <tr><td>iaaa</td><td id="iaaa-count">?</td><td>PASEN 2025 - FRANS  - Woordenschat H1</td></tr>
+    <tr><td>iaab</td><td id="iaab-count">?</td><td>PASEN 2025 - FRANS  - L'INFINITIF</td></tr>
+    <tr><td>iaac</td><td id="iaac-count">?</td><td>PASEN 2025 - FRANS  - INDICATIF PRÉSENT</td></tr>
+    <tr><td>iaad</td><td id="iaad-count">?</td><td>PASEN 2025 - FRANS  - FUTUR PROCHE</td></tr>
+    <tr><td>iaae</td><td id="iaae-count">?</td><td>PASEN 2025 - FRANS  - PASSÉ RÉCENT</td></tr>
+    <tr><td>iaaf</td><td id="iaaf-count">?</td><td>PASEN 2025 - FRANS  - PASSÉ COMPOSÉ</td></tr>
+    <tr><td>iaag</td><td id="iaag-count">?</td><td>PASEN 2025 - FRANS  - IMPARFAIT (ONREGELMATIG)</td></tr>
+    <tr><td>iaah</td><td id="iaah-count">?</td><td>PASEN 2025 - FRANS  - PARTICIPE PASSÉ</td></tr>
+    <tr><td>iaai</td><td id="iaai-count">?</td><td>PASEN 2025 - FRANS  - Woordenschat H2</td></tr>
+    <tr><td>iaaj</td><td id="iaaj-count">?</td><td>PASEN 2025 - FRANS  - IMPARFAIT (REGELMATIG)</td></tr>
+    <tr><td>iaak</td><td id="iaak-count">?</td><td>PASEN 2025 - ENGELS - Woordenschat UNIT 3 - DEEL 1</td></tr>
+    <tr><td>iaal</td><td id="iaal-count">?</td><td>PASEN 2025 - ENGELS - Woordenschat UNIT 4 - DEEL 1</td></tr>
+    <tr><td>iaam</td><td id="iaam-count">?</td><td>PASEN 2025 - ENGELS - Woordenschat UNIT 4 - DEEL 2</td></tr>
+    <tr><td>iaan</td><td id="iaan-count">?</td><td>PASEN 2025 - ENGELS - Woordenschat UNIT 3 - DEEL 2</td></tr>
+    <tr><td>iaao</td><td id="iaao-count">?</td><td>PASEN 2025 - ENGELS - vervoeging I</td></tr>
+    <tr><td>iaap</td><td id="iaap-count">?</td><td>PASEN 2025 - ENGELS - vervoeging II</td></tr>
+    <tr><td>iaaq</td><td id="iaaq-count">?</td><td>PASEN 2025 - ENGELS - vervoeging III</td></tr>
+    <tr><td>iaar</td><td id="iaar-count">?</td><td>JUNI 2025 - ENGELS - Woordenschat UNIT 6: I</td></tr>
+    <tr><td>iaas</td><td id="iaas-count">?</td><td>JUNI 2025 - ENGELS - Woordenschat UNIT 7: Signs of the Zodiac</td></tr>
+    <tr><td>iaat</td><td id="iaat-count">?</td><td>JUNI 2025 - ENGELS - Woordenschat UNIT 7: Human Characteristics</td></tr>
+    <tr><td>iaau</td><td id="iaau-count">?</td><td>JUNI 2025 - FRANS  - Woordenschat H14 I</td></tr>
+    <tr><td>iaav</td><td id="iaav-count">?</td><td>JUNI 2025 - FRANS  - Woordenschat H14 II: LA MOBILITÉ</td></tr>
+    <tr><td>iaaw</td><td id="iaaw-count">?</td><td>JUNI 2025 - FRANS  - Woordenschat H14 III: SE DÉPLACER</td></tr>
+    <tr><td>iaax</td><td id="iaax-count">?</td><td>JUNI 2025 - FRANS  - Woordenschat H1????? I</td></tr>
+    <tr><td>iaay</td><td id="iaay-count">?</td><td>JUNI 2025 - FRANS  - Woordenschat H1????? II</td></tr>
+    <tr><td>iaaz</td><td id="iaaz-count">?</td><td>JUNI 2025 - FRANS  - Woordenschat H1????? III</td></tr>
+    <tr><td>iaba</td><td id="iaba-count">?</td><td>JUNI 2025 - FRANS  - Woordenschat H1????? IV</td></tr>
+    <tr><td>iabb</td><td id="iabb-count">?</td><td>JUNI 2025 - FRANS  - Woordenschat H1????? IV: BEROEPEN</td></tr>
+    <tr><td>iabc</td><td id="iabc-count">?</td><td>JUNI 2025 - ENGELS - Woordenschat UNIT 6: II</td></tr>
+    <tr><td>iabd</td><td id="iabd-count">?</td><td>JUNI 2025 - ENGELS - Woordenschat UNIT 6: III</td></tr>
+    <tr><td>iabe</td><td id="iabe-count">?</td><td>KERRSTMIS DERDE - FRANS - Woordenschat p244+245</td></tr>
+    <tr><td>iabf</td><td id="iabf-count">?</td><td>KERRSTMIS DERDE - ENGELS - Woordenschat p46 > feelings</td></tr>
+    <tr><td>iabg</td><td id="iabg-count">?</td><td>KERRSTMIS DERDE - ENGELS - p47 > features American educational system</td></tr>
+    <tr><td>iabh</td><td id="iabh-count">?</td><td>KERRSTMIS DERDE - ENGELS - p47 > school life: places</td></tr>
+    <tr><td>iabi</td><td id="iabi-count">?</td><td>KERRSTMIS DERDE - ENGELS - p47+p48 > school life: people + objects</td></tr>
+    <tr><td>iabj</td><td id="iabj-count">?</td><td>KERRSTMIS DERDE - ENGELS - p48 > school life: subjects</td></tr>
+    <tr><td>iabk</td><td id="iabk-count">?</td><td>KERRSTMIS DERDE - ENGELS - p49 > school life: good to know</td></tr>
+    <tr><td>iabl</td><td id="iabl-count">?</td><td>KERRSTMIS DERDE - FRANS - INDICATIF PRÉSENT - REGELMATIG</td></tr>
+    <tr><td>iabm</td><td id="iabm-count">?</td><td>KERRSTMIS DERDE - FRANS - INDICATIF PRÉSENT - ONREGELMATIG</td></tr>
+    <tr><td>iabn</td><td id="iabn-count">?</td><td>KERRSTMIS DERDE - FRANS - LES MOTS INTERROGATIFS</td></tr>
+    <tr><td>iabo</td><td id="iabo-count">?</td><td>KERRSTMIS DERDE - FRANS - HALLOWEEN</td></tr>
+    <tr><td>iabp</td><td id="iabp-count">?</td><td>KERRSTMIS DERDE - ENGELS - p46 > personality</td></tr>
+    <tr><td>iabt</td><td id="iabt-count">?</td><td>KERRSTMIS DERDE - ENGELS - p89-p92 > how to describe people</td></tr>
+    <tr><td>iabu</td><td id="iabu-count">?</td><td>KERRSTMIS DERDE - ENGELS - p89-p92 > how to describe people</td></tr>
+    <tr><td>iabv</td><td id="iabv-count">?</td><td>KERRSTMIS DERDE - ENGELS - p89-p92 > how to describe people</td></tr>
+    <tr><td>iabw</td><td id="iabw-count">?</td><td>KERRSTMIS DERDE - ENGELS - p89-p92 > how to describe people</td></tr>
+    <tr><td>iabx</td><td id="iabx-count">?</td><td>KERRSTMIS DERDE - ENGELS - p89-p92 > how to describe people</td></tr>
+    <tr><td>iaby</td><td id="iaby-count">?</td><td>KERRSTMIS DERDE - ENGELS - H3 > narrow small</td></tr>
+    <tr><td>iabz</td><td id="iabz-count">?</td><td>KERRSTMIS DERDE - FRANS > adjectifs fréquents</td></tr>
+    <tr><td>iaca</td><td id="iaca-count">?</td><td>PASEN DERDE - FRANS > woordenschat plaatsbepaling</td></tr>
+    <tr><td>iacb</td><td id="iacb-count">?</td><td>PASEN DERDE - FRANS > Le futur simple - onregelmatig OEFENING</td></tr>
+    <tr><td>iacc</td><td id="iacc-count">?</td><td>PASEN DERDE - FRANS > Le futur simple - regelmatig OEFENING</td></tr>
+    <tr><td>iacd</td><td id="iacd-count">?</td><td>PASEN DERDE - FRANS > Le futur simple - onregelmatig+regelmatig gemengd OEFENING</td></tr>
+    <tr><td>iace</td><td id="iace-count">?</td><td>PASEN DERDE - FRANS > Le futur simple - onregelmatig "nieuwe infinitief"</td></tr>
+    <tr><td>iacf</td><td id="iacf-count">?</td><td>PASEN DERDE - FRANS > Le futur simple - onregelmatig vertaling Nederlands Frans</td></tr>
+    <tr><td>iacg</td><td id="iacg-count">?</td><td>PASEN DERDE - FRANS > l’impératif</td></tr>
+    <tr><td>iach</td><td id="iach-count">?</td><td>PASEN DERDE - FRANS > woordenschat routebeschrijving</td></tr>
+    <tr><td>iaci</td><td id="iaci-count">?</td><td>PASEN DERDE - FRANS > woordenschat routebeschrijving</td></tr>
+    <tr><td>iacj</td><td id="iacj-count">?</td><td>PASEN DERDE - FRANS > Pour dire qu'on aime ou qu'on n'aime pas</td></tr>
+    <tr><td>iack</td><td id="iack-count">?</td><td>PASEN DERDE - FRANS > Pour dire comment on le trouve</td></tr>
+    <tr><td>iacl</td><td id="iacl-count">?</td><td>PASEN DERDE - FRANS > Pour exprimer son opinion, donner son appréciation</td></tr>
+    <tr><td>iacm</td><td id="iacm-count">?</td><td>PASEN DERDE - FRANS > woordenschat</td></tr>
+    <tr><td>iacn</td><td id="iacn-count">?</td><td>PASEN DERDE - FRANS > woordenschat</td></tr>
+    <tr><td>iaco</td><td id="iaco-count">?</td><td>PASEN DERDE - ENGELS > woordenschat</td></tr>
+    <tr><td>iacp</td><td id="iacp-count">?</td><td>PASEN DERDE - ENGELS > woordenschat</td></tr>
+    <tr><td>iacq</td><td id="iacq-count">?</td><td>PASEN DERDE - ENGELS > woordenschat</td></tr>
+    <tr><td>iacr</td><td id="iacr-count">?</td><td>PASEN DERDE - ENGELS > woordenschat</td></tr>
+    <tr><td>iacs</td><td id="iacs-count">?</td><td>PASEN DERDE - ENGELS > woordenschat</td></tr>
+    <tr><td>iact</td><td id="iact-count">?</td><td>PASEN DERDE - FRANS > le - la - les - un - une - des</td></tr>
+    <tr><td>iacu</td><td id="iacu-count">?</td><td>PASEN DERDE - FRANS > du - de l' - de la - des</td></tr>
+    <tr><td>iacv</td><td id="iacv-count">?</td><td>PASEN DERDE - FRANS > au - aux - du - des - à l' - à la - de l' - de la</td></tr>
+    <tr><td>iacw</td><td id="iacw-count">?</td><td>PASEN DERDE - FRANS > MIX iacv iacu iact</td></tr>
+    <tr><td>iacx</td><td id="iacx-count">?</td><td>JUNI DERDE - FRANS > Delen van het huis</td></tr>
+    <tr><td>iacy</td><td id="iacy-count">?</td><td>JUNI DERDE - FRANS > Huishoudtoestellen</td></tr>
+    <tr><td>iacz</td><td id="iacz-count">?</td><td>JUNI DERDE - ENGELS > Voedsel, deel 1</td></tr>
+    <tr><td>iada</td><td id="iada-count">?</td><td>JUNI DERDE - ENGELS > Voedsel, deel 2</td></tr>
+    <tr><td>iadb</td><td id="iadb-count">?</td><td>JUNI DERDE - ENGELS > Voedsel, deel 3</td></tr>
+    <tr><td>iade</td><td id="iade-count">?</td><td>JUNI DERDE - FRANS > woordenschat juni</td></tr>
+    <tr><td>iadf</td><td id="iadf-count">?</td><td>JUNI DERDE - FRANS > juni imparfait regelmatig MET INFINITIEF</td></tr>
+    <tr><td>iadg</td><td id="iadg-count">?</td><td>JUNI DERDE - FRANS > juni imparfait onregelmatig MET INFINITIEF</td></tr>
+    <tr><td>iadh</td><td id="iadh-count">?</td><td>JUNI DERDE - FRANS > juni passé récent MET INFINITIEF</td></tr>
+    <tr><td>iadi</td><td id="iadi-count">?</td><td>JUNI DERDE - FRANS > juni conditionnel présent MET INFINITIEF (aimer, pouvoir, devoir, vouloir, falloir)</td></tr>
+    <tr><td>iadj</td><td id="iadj-count">?</td><td>JUNI DERDE - FRANS > woordenschat beroepen</td></tr>
+    <tr><td>iadk</td><td id="iadk-count">?</td><td>JUNI DERDE - ENGELS > woordenschat I</td></tr>
+    <tr><td>iadl</td><td id="iadl-count">?</td><td>JUNI DERDE - ENGELS > woordenschat II</td></tr>
+    <tr><td>iadm</td><td id="iadm-count">?</td><td>JUNI DERDE - ENGELS > woordenschat III</td></tr>
+    <tr><td>iadn</td><td id="iadn-count">?</td><td>JUNI DERDE - ENGELS > woordenschat IV</td></tr>
+    <tr><td>iado</td><td id="iado-count">?</td><td>JUNI DERDE - ENGELS > woordenschat V</td></tr>
+    <tr><td>iadp</td><td id="iadp-count">?</td><td>KERSTMIS VIERDE - FRANS > woordenschat</td></tr>
+    <tr><td>iadq</td><td id="iadq-count">?</td><td>KERSTMIS VIERDE - FRANS > woordenschat</td></tr>
+    <tr><td>iadr</td><td id="iadr-count">?</td><td>KERSTMIS VIERDE - FRANS > woordenschat</td></tr>
+    <tr><td>iads</td><td id="iads-count">?</td><td><mark>KERSTMIS VIERDE - FRANS > Frans naar Nederlands >>> FLASHCARDS!</mark></td></tr>
+
+    <tr><td>iadt</td><td id="iadt-count">?</td><td>KERSTMIS VIERDE - ENGELS > Irregular verbs: infinitive - past simple - past participle</td></tr>
+    <tr><td>iadu</td><td id="iadu-count">?</td><td>KERSTMIS VIERDE - ENGELS > Irregular verbs: infinitive - past simple - past participle</td></tr>
+    <tr><td>iadv</td><td id="iadv-count">?</td><td>KERSTMIS VIERDE - ENGELS > Irregular verbs: infinitive - past simple - past participle</td></tr>
+    <tr><td>iadw</td><td id="iadw-count">?</td><td>KERSTMIS VIERDE - ENGELS > Irregular verbs: infinitive - past simple - past participle</td></tr>
+    <tr><td>iadx</td><td id="iadx-count">?</td><td>KERSTMIS VIERDE - ENGELS > Irregular verbs: infinitive - past simple - past participle</td></tr>
+    <tr><td>iady</td><td id="iady-count">?</td><td>KERSTMIS VIERDE - ENGELS > Irregular verbs: infinitive - past simple - past participle</td></tr>
+    <tr><td>iadz</td><td id="iadz-count">?</td><td>KERSTMIS VIERDE - ENGELS > Irregular verbs: infinitive - past simple - past participle</td></tr>
+    <tr><td>iaea</td><td id="iaea-count">?</td><td>KERSTMIS VIERDE - ENGELS > Irregular verbs: infinitive - past simple - past participle</td></tr>
+    <tr><td>iaeb</td><td id="iaeb-count">?</td><td>KERSTMIS VIERDE - ENGELS > Irregular verbs: infinitive - past simple - past participle</td></tr>
+
+    <tr><td>iaec</td><td id="iaec-count">?</td><td>KERSTMIS VIERDE - FRANS > participe passé</td></tr>
+    <tr><td>iaed</td><td id="iaed-count">?</td><td>KERSTMIS VIERDE - FRANS > participe passé</td></tr>
+    <tr><td>iaee</td><td id="iaee-count">?</td><td>KERSTMIS VIERDE - FRANS > participe passé</td></tr>
+
+    <tr><td>iaef</td><td id="iaef-count">?</td><td>KERSTMIS VIERDE - FRANS > le futur simple - stam (IRRÉGULIERS)	</td></tr>
+    <tr><td>iaeg</td><td id="iaeg-count">?</td><td>KERSTMIS VIERDE - FRANS > le futur proche</td></tr>
+    <tr><td>iaeh</td><td id="iaeh-count">?</td><td>KERSTMIS VIERDE - FRANS > le futur simple (regelmatig en onregelmatig)</td></tr>
+    <tr><td>iaei</td><td id="iaei-count">?</td><td>KERSTMIS VIERDE - FRANS > le conditionnel (regelmatig en onregelmatig)</td></tr>
+    <tr><td>iaej</td><td id="iaej-count">?</td><td>KERSTMIS VIERDE - FRANS > le conditionnel de politesse</td></tr>
+
+    <tr><td>iaek</td><td id="iaek-count">?</td><td>KERSTMIS VIERDE - FRANS woordenschat</td></tr>
+
+    <tr><td>iael</td><td id="iael-count">?</td><td>KERSTMIS VIERDE - ENGELS woordenschat</td></tr>
+    <tr><td>iaem</td><td id="iaem-count">?</td><td>KERSTMIS VIERDE - ENGELS woordenschat</td></tr>
+
+    <tr><td>iaen</td><td id="iaen-count">?</td><td>KERSTMIS VIERDE - FRANS woordenschat sport</td></tr>
+    <tr><td>iaeo</td><td id="iaeo-count">?</td><td>KERSTMIS VIERDE - FRANS woordenschat activiteiten</td></tr>
+
+    <tr><td>iaep</td><td id="iaep-count">?</td><td>KERSTMIS VIERDE - ENGELS woordenschat H5</td></tr>
+    <tr><td>iaeq</td><td id="iaeq-count">?</td><td>KERSTMIS VIERDE - ENGELS woordenschat H5</td></tr>
+
+    <tr><td>iaer</td><td id="iaer-count">?</td><td>KERSTMIS VIERDE - ENGELS past simple</td></tr>
+    <tr><td>iaes</td><td id="iaes-count">?</td><td>KERSTMIS VIERDE - ENGELS past perfect</td></tr>
+    <tr><td>iaet</td><td id="iaet-count">?</td><td>KERSTMIS VIERDE - ENGELS past continuous</td></tr>
+
+    <tr><td>iaeu</td><td id="iaeu-count">?</td><td>KERSTMIS VIERDE - FRANS La negation des temps simples</td></tr>
+    <tr><td>iaev</td><td id="iaev-count">?</td><td>KERSTMIS VIERDE - FRANS Répondre avec une négation</td></tr>
+    <tr><td>iaew</td><td id="iaew-count">?</td><td>KERSTMIS VIERDE - FRANS Répondre avec une négation OEFENING</td></tr>
+    <tr><td>iaex</td><td id="iaex-count">?</td><td>KERSTMIS VIERDE - FRANS Réponses et réactions courtes</td></tr>
+
+    <tr><td><b>XXXX</b></td><td id="iabx-count">?</td><td><b>XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</b></td></tr>
+
+    <tr><td>zaaa</td><td id="zaaa-count">?</td><td>6C 24/25 - FRANS - Woordenschat boek 6A - P5 deel I</td></tr>
+    <tr><td>zaab</td><td id="zaab-count">?</td><td>6C 24/25 - FRANS - INDICATIF PRÉSENT: dormir + sortir</td></tr>
+    <tr><td>zaac</td><td id="zaac-count">?</td><td>EXTRA (1) - FRANS - De kleuren</td></tr>
+    <tr><td>zaad</td><td id="zaad-count">?</td><td>EXTRA (2) - FRANS - INDICATIF PRÉSENT: être en avoir</td></tr>
+    <tr><td>zaae</td><td id="zaae-count">?</td><td>EXTRA - FRANS - L'INFINITIF</td></tr>
+    <tr><td>zaaf</td><td id="zaaf-count">?</td><td>6C 24/25 - FRANS - Woordenschat boek 6A - P5 deel II</td></tr>
+    <tr><td>zaag</td><td id="zaag-count">?</td><td>6C 24/25 - FRANS - ALLER + transportmiddelen</td></tr>
+    <tr><td>zaah</td><td id="zaah-count">?</td><td>6C 24/25 - FRANS - Woordenschat boek 6A - P6 deel I</td></tr>
+    <tr><td>zaai</td><td id="zaai-count">?</td><td>6C 24/25 - FRANS - Woordenschat boek 6A - P6 deel II</td></tr>
+    <tr><td>zaaj</td><td id="zaaj-count">?</td><td>6C 24/25 - FRANS - Beklemmende voornaamwoorden</td></tr>
+    <tr><td>zaak</td><td id="zaak-count">?</td><td>6C 24/25 - FRANS - Getallen 0 tot 20</td></tr>
+    <tr><td>zaal</td><td id="zaal-count">?</td><td>6C 24/25 - FRANS - Getallen 21 tot 69</td></tr>
+    <tr><td>zaam</td><td id="zaam-count">?</td><td>6C 24/25 - FRANS - Getallen 70 tot 100</td></tr>
+    <tr><td>zaan</td><td id="zaan-count">?</td><td>6C 24/25 - FRANS - Pouvoir + vouloir</td></tr>
+    <tr><td>zaao</td><td id="zaao-count">?</td><td>6C 24/25 - FRANS - Getallen 100 tot 1 000 000</td></tr>
+    <tr><td>zaap</td><td id="zaap-count">?</td><td>1A11 25/26 - FRANS - Woordenschat p29 (20 woorden)</td></tr>
+    <tr><td>zaaq</td><td id="zaaq-count">?</td><td>1A11 25/26 - FRANS - Woordenschat p30 (19 woorden)</td></tr>
+    <tr><td>zaar</td><td id="zaar-count">?</td><td>1A11 25/26 - FRANS - Woordenschat p32+33 (21 woorden)</td></tr>
+    <tr><td>zaas</td><td id="zaas-count">?</td><td>1A11 25/26 - FRANS - Woordenschat p34 (16 woorden)</td></tr>
+    <tr><td>zaat</td><td id="zaat-count">?</td><td>1A11 25/26 - FRANS - Woordenschat p34 (13 woorden) > ADJECTIFS</td></tr>
+    <tr><td>zaau</td><td id="zaau-count">?</td><td>1A11 25/26 - FRANS - Avoir+être p53 (34 zinnen) > ADJECTIFS</td></tr>
+    <tr><td>zaav</td><td id="zaav-count">?</td><td>1A11 25/26 - FRANS - p91+92</td></tr>
+    <tr><td>zaaw</td><td id="zaaw-count">?</td><td>1A11 25/26 - FRANS - p91+92</td></tr>
+    <tr><td>zaax</td><td id="zaax-count">?</td><td>1A11 25/26 - FRANS - p91+92</td></tr>
+    <tr><td>zaay</td><td id="zaay-count">?</td><td>1A11 25/26 - FRANS - p91+92</td></tr>
+    <tr><td>zaaz</td><td id="zaaz-count">?</td><td>1A11 25/26 - FRANS - p92+93</td></tr>
+    <tr><td>zaba</td><td id="zaba-count">?</td><td>1A11 25/26 - FRANS - p93+94</td></tr>
+    <tr><td>zabb</td><td id="zabb-count">?</td><td>1A11 25/26 - FRANS - EX - AVOIR+ÊTRE</td></tr>
+    <tr><td>zabc</td><td id="zabc-count">?</td><td>1A11 25/26 - FRANS - EX - INFINITIEF WERKWOORDEN OP -ER</td></tr>
+    <tr><td>zabd</td><td id="zabd-count">?</td><td>1A11 25/26 - FRANS - EX - VERVOEGING WERKWOORDEN OP -ER</td></tr>
+    <tr><td>zabe</td><td id="zabe-count">?</td><td>1A11 25/26 - FRANS - EX - INFINITIEF WERKWOORDEN OP -IR</td></tr>
+    <tr><td>zabf</td><td id="zabf-count">?</td><td>1A11 25/26 - FRANS - EX - VERVOEGING WERKWOORDEN OP -IR</td></tr>
+    <tr><td>zabg</td><td id="zabg-count">?</td><td>1A11 25/26 - FRANS - EX - VERVOEGING WERKWOORDEN OP -ER ZONDER INFINITIEF</td></tr>
+    <tr><td>zabh</td><td id="zabh-count">?</td><td>1A11 25/26 - FRANS - EX - VERVOEGING WERKWOORDEN OP -IR ZONDER INFINITIEF</td></tr>
+    <tr><td>zabi</td><td id="zabi-count">?</td><td>1A11 25/26 - FRANS - Woordenschat p34</td></tr>
+    <tr><td>zabj</td><td id="zabj-count">?</td><td>1A11 25/26 - FRANS - Woordenschat p34</td></tr>
+    <tr><td>zabk</td><td id="zabk-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - Woordenschat p154</td></tr>
+    <tr><td>zabl</td><td id="zabl-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - Woordenschat p155+156</td></tr>
+    <tr><td>zabm</td><td id="zabm-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - Woordenschat p155+156</td></tr>
+    <tr><td>zabn</td><td id="zabn-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - Woordenschat p157</td></tr>
+    <tr><td>zabo</td><td id="zabo-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - Woordenschat p157+158</td></tr>
+    <tr><td>zabp</td><td id="zabp-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - aller+venir+attendre</td></tr>
+    <tr><td>zabq</td><td id="zabq-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - oefeningen op vervoegingen (infitief krijg je)</td></tr>
+    <tr><td>zabr</td><td id="zabr-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - woordenschat p216 217 218 219</td></tr>
+    <tr><td>zabs</td><td id="zabs-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - woordenschat p216 217 218 219</td></tr>
+    <tr><td>zabt</td><td id="zabt-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - woordenschat p216 217 218 219</td></tr>
+    <tr><td>zabu</td><td id="zabu-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - woordenschat p216 217 218 219</td></tr>
+    <tr><td>zabw</td><td id="zabv-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - woordenschat p216 217 218 219</td></tr>
+    <tr><td>zabw</td><td id="zabv-count">?</td><td>1A11 25/26 TRIMESTER 2 - FRANS - woordenschat p216 217 218 219</td></tr>
+    <tr><td>zabx</td><td id="zabx-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - woordenschat, delen van het huis I</td></tr>
+    <tr><td>zaby</td><td id="zaby-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - passé composé (met infinitief) [AVOIR]</td></tr>
+    <tr><td>zabz</td><td id="zabz-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - passé composé (zonder infinitief) [AVOIR]</td></tr>
+    <tr><td>zaca</td><td id="zaca-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - passé composé (oefeningen zoals in het boek) [AVOIR]</td></tr>
+    <tr><td>zacb</td><td id="zacb-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - passé composé (met infinitief) [ÊTRE]</td></tr>
+    <tr><td>zacc</td><td id="zacc-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - passé composé (ww die je vervoegt met être) [ÊTRE]</td></tr>
+    <tr><td>zacd</td><td id="zacd-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - passé composé (met infinitief) - MIX - [ÊTRE+AVOIR]</td></tr>
+    <tr><td>zace</td><td id="zace-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - passé composé (oefeningen zoals in het boek) [ÊTRE]</td></tr>
+    <tr><td>zacf</td><td id="zacf-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - getallen 0 tot 1000 FR>NL</td></tr>
+    <tr><td>zacg</td><td id="zacg-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - passé composé - participe passé (uitzonderingen avoir)</td></tr>
+    <tr><td>zach</td><td id="zach-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - passé composé - participe passé (uitzonderingen être)</td></tr>
+    <tr><td>zaci</td><td id="zaci-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - woordenschat, delen van het huis II</td></tr>
+    <tr><td>zacj</td><td id="zacj-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - woordenschat, delen van het huis III</td></tr>
+    <tr><td>zack</td><td id="zack-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - woordenschat, delen van het huis IV</td></tr>
+    <tr><td>zacl</td><td id="zacl-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - woordenschat, delen van het huis V</td></tr>
+    <tr><td>zacm</td><td id="zacm-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - woordenschat</td></tr>
+    <tr><td>zacn</td><td id="zacn-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - woordenschat</td></tr>
+    <tr><td>zaco</td><td id="zaco-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - woordenschat</td></tr>
+    <tr><td>zacp</td><td id="zacp-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - woordenschat</td></tr>
+    <tr><td>zacq</td><td id="zacq-count">?</td><td>1A11 25/26 TRIMESTER 3 - FRANS - woordenschat</td></tr>
+
+    <tr><td>zacr</td><td id="zacr-count">?</td><td>26/27 KERST - FRANS - woordenschat</td></tr>
+    <tr><td>zacs</td><td id="zacs-count">?</td><td>26/27 KERST - FRANS - woordenschat</td></tr>
+    <tr><td>zact</td><td id="zact-count">?</td><td>26/27 KERST - FRANS - woordenschat</td></tr>
+    <tr><td>zacu</td><td id="zacu-count">?</td><td>26/27 KERST - FRANS - woordenschat</td></tr>
+    <tr><td>zacv</td><td id="zacv-count">?</td><td>26/27 KERST - FRANS - woordenschat</td></tr>
+    <tr><td>zacw</td><td id="zacw-count">?</td><td><mark>26/27 KERST - NATUURKUNDE - Samenstelling cel >>> FLASHCARDS!</mark></td></tr>
+    <tr><td>zacx</td><td id="zacx-count">?</td><td><mark>26/27 KERST - NATUURKUNDE - Samenstelling cel >>> FLASHCARDS!</mark></td></tr>
+    <tr><td>zacy</td><td id="zacy-count">?</td><td>26/27 KERST - ENGELS - woordenschat UITERLIJK 18 woorden</td></tr>
+    <tr><td>zacz</td><td id="zacz-count">?</td><td>26/27 KERST - ENGELS - woordenschat KLEUREN</td></tr>
+    <tr><td>zada</td><td id="zada-count">?</td><td>26/27 KERST - ENGELS - woordenschat FAMILIE</td></tr>
+    <tr><td>zadb</td><td id="zadb-count">?</td><td>26/27 KERST - ENGELS - woordenschat UITERLIJK 18 woorden</td></tr>
+    <tr><td>zadc</td><td id="zadc-count">?</td><td>26/27 KERST - ENGELS - woordenschat vetgedrukte woordjes</td></tr>
+    <tr><td>zadd</td><td id="zadd-count">?</td><td>26/27 KERST - ENGELS - woordenschat vetgedrukte woordjes</td></tr>
+    <tr><td>zade</td><td id="zade-count">?</td><td>26/27 KERST - FRANS - vervoeging -ER -RE (-IR 2 soorten)</td></tr>
+    <tr><td>zadf</td><td id="zadf-count">?</td><td><mark>26/27 KERST - FRANS - woordenschat FR > NL >>> FLASHCARDS!</mark></td></tr>
+    <tr><td>zadg</td><td id="zadg-count">?</td><td>26/27 KERST - ENGELS - woordenschat dieren</td></tr>
+
+    <tr><td>zadh</td><td id="zadh-count">?</td><td>26/27 KERST - FRANS - L'INDICATIF PRÉSENT ONREGELMATIG: être avoir aller faire boire</td></tr>
+    <tr><td>zadi</td><td id="zadi-count">?</td><td>26/27 KERST - FRANS - L'INDICATIF PRÉSENT ONREGELMATIG: venir tenir revenir retenir</td></tr>
+    <tr><td>zadj</td><td id="zadj-count">?</td><td>26/27 KERST - FRANS - L'INDICATIF PRÉSENT ONREGELMATIG: prendre, mettre, ...</td></tr>
+    <tr><td>zadk</td><td id="zadk-count">?</td><td>26/27 KERST - FRANS - L'INDICATIF PRÉSENT ONREGELMATIG: -CER -GER manger lancer ...</td></tr>
+
+    <tr><td>zadl</td><td id="zadl-count">?</td><td>26/27 KERST - ENGELS - 0 tot 20</td></tr>
+    <tr><td>zadm</td><td id="zadm-count">?</td><td>26/27 KERST - ENGELS - a, an en meervoud</td></tr>
+    <tr><td>zadn</td><td id="zadn-count">?</td><td>26/27 KERST - ENGELS - personal pronouns (i > me)</td></tr>
+    <tr><td>zado</td><td id="zado-count">?</td><td>26/27 KERST - ENGELS - have got</td></tr>
+    <tr><td>zadp</td><td id="zadp-count">?</td><td>26/27 KERST - FRANS - 0 TOT 1000 (NIET KUNNEN SCHRIJVEN)</td></tr>
+
+    <tr><td>zadq</td><td id="zadq-count">?</td><td>26/27 KERST - ENGELS - woordenschat school</td></tr>
+    <tr><td>zadr</td><td id="zadr-count">?</td><td>26/27 KERST - ENGELS - woordenschat school</td></tr>
+    <tr><td>zads</td><td id="zads-count">?</td><td>26/27 KERST - ENGELS - to be / have got + en - / can + en -</td></tr>
+
+    <tr><td>zadt</td><td id="zadt-count">?</td><td>26/27 KERST - ENGELS - woordenschat steden</td></tr>
+
+    <tr><td>zadu</td><td id="zadu-count">?</td><td>26/27 KERST - FRANS - woordenschat p102-p103</td></tr>
+    <tr><td>zadv</td><td id="zadv-count">?</td><td>26/27 KERST - FRANS - woordenschat p102-p103</td></tr>
+    <tr><td>zadw</td><td id="zadw-count">?</td><td>26/27 KERST - FRANS - woordenschat p102-p103</td></tr>
+    <tr><td>zadx</td><td id="zadx-count">?</td><td>26/27 KERST - FRANS - woordenschat p104</td></tr>
+
+    <tr><td>zady</td><td id="zady-count">?</td><td>26/27 KERST - NEDERLANDS ott ovt vtt ottk ovtk (ook klankverandering)</td></tr>
+    <tr><td>zadz</td><td id="zadz-count">?</td><td>26/27 KERST - FRANS - woordenschat p105</td></tr>
+
+    <tr><td>zaea</td><td id="zaea-count">?</td><td>26/27 KERST - ENGELS - woordenschat weken en maanden</td></tr>
+
+    <tr><td>zaeb</td><td id="zaeb-count">?</td><td>26/27 KERST - FRANS - woordenschat p106</td></tr>
+    <tr><td>zaec</td><td id="zaec-count">?</td><td>26/27 KERST - FRANS - woordenschat p107</td></tr>
+
+    <tr><td>zaed</td><td id="zaed-count">?</td><td>26/27 KERST - ENGELS - woordenschat tijd en vragen stellen</td></tr>
+    <tr><td>zaee</td><td id="zaee-count">?</td><td>26/27 KERST - ENGELS - imperative (gebiedende wijs)</td></tr>
+
+    <tr><td>zaef</td><td id="zaef-count">?</td><td>26/27 KERST - ENGELS - EN woordenschat H3</td></tr>
+    <tr><td>zaeg</td><td id="zaeg-count">?</td><td>26/27 KERST - ENGELS - EN woordenschat H3</td></tr>
+    <tr><td>zaeh</td><td id="zaeh-count">?</td><td>26/27 KERST - ENGELS - EN woordenschat H3</td></tr>
+    <tr><td>zaei</td><td id="zaei-count">?</td><td>26/27 KERST - ENGELS - EN woordenschat H3</td></tr>
+    <tr><td>zaej</td><td id="zaej-count">?</td><td>26/27 KERST - ENGELS - EN woordenschat H3</td></tr>
+
+    <tr><td>zaek</td><td id="zaek-count">?</td><td>26/27 KERST - FRANS - l'article partitif et la quantité (de / d')</td></tr>
+    <tr><td>zael</td><td id="zael-count">?</td><td>26/27 KERST - FRANS - FR passé composé - (met infinitief) avoir+être (reg+onreg)</td></tr>
+
+    <tr><td><b>XXXX</b></td><td id="iabx-count">?</td><td><b>XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</b></td></tr>
+
+    <tr><td>raaa</td><td id="raaa-count">?</td><td>TAFELS 1 tem 10</td></tr>
+    <tr><td>raab</td><td id="raab-count">?</td><td>DEELTAFELS 1 tem 10</td></tr>
+    <tr><td>raac</td><td id="raac-count">?</td><td>MAAL- EN DEELTAFELS 1 tem 10</td></tr>
+    <tr><td>raa1</td><td id="raa1-count">?</td><td>TAFELS VAN 1</td></tr>
+    <tr><td>raa2</td><td id="raa2-count">?</td><td>TAFELS VAN 2</td></tr>
+    <tr><td>raa3</td><td id="raa3-count">?</td><td>TAFELS VAN 3</td></tr>
+    <tr><td>raa4</td><td id="raa4-count">?</td><td>TAFELS VAN 4</td></tr>
+    <tr><td>raa5</td><td id="raa5-count">?</td><td>TAFELS VAN 5</td></tr>
+    <tr><td>raa6</td><td id="raa6-count">?</td><td>TAFELS VAN 6</td></tr>
+    <tr><td>raa7</td><td id="raa7-count">?</td><td>TAFELS VAN 7</td></tr>
+    <tr><td>raa8</td><td id="raa8-count">?</td><td>TAFELS VAN 8</td></tr>
+    <tr><td>raa9</td><td id="raa9-count">?</td><td>TAFELS VAN 9</td></tr>
+    <tr><td>raa0</td><td id="raa0-count">?</td><td>TAFELS VAN 0</td></tr>
+
+    <tr><td><b>XXXX</b></td><td id="xxxx-count">?</td><td><b>XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</b></td></tr>
+
+    <tr><td>vaaa</td><td id="vaaa-count">?</td><td>De kleine hond</td></tr>
+
+</table>
+
+<p id="footer-note">
+  Bestanden moeten zich bevinden in de map <code>txt/</code> en heten bijvoorbeeld
+  <code>txt/iaab.txt</code>.<br>
+  Formaat per regel: <code>nl:::fr:info</code>.
+</p>
+
+<script>
+(function(){
+  let allSelected = [];
+  let huidige = null;
+  let stateByKey = {};
+  let juist = 0, totaal = 0;
+  let gemaakteFouten = [];
+
+  const fileInput = document.getElementById('fileInput');
+  const limSel = document.getElementById('limietSelect');
+  const controleerBtn = document.getElementById('controleerBtn');
+  const antwoord = document.getElementById('antwoord');
+  const vraagNL = document.getElementById('vraagNL');
+  const resultaat = document.getElementById('resultaat');
+  const scoreEl = document.getElementById('score');
+  const quiz = document.getElementById('quiz');
+  const einde = document.getElementById('einde');
+
+  let ttsLang = 'none';
+  const ttsSelect = document.getElementById('ttsSelect');
+
+  ttsSelect.addEventListener('change', function(){
+    ttsLang = this.value;
+  });
+
+  function speak(text){
+    if(ttsLang === 'none') return;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = (ttsLang === 'fr') ? 'fr-FR' : 'en-US';
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utterance);
+  }
+
+  function norm(s){ return (s||'').replace(/\s+/g,' ').trim().toLowerCase(); }
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a }
+
+  function parseLine(line){
+    const idx = line.indexOf(':::');
+    if(idx===-1) return null;
+    const nl = line.slice(0,idx).trim();
+    const rest = line.slice(idx+3);
+    const parts = rest.split(':');
+    const fr = (parts[0]||'').trim();
+    const info = parts.slice(1).join(':').trim();
+    if(!nl || !fr) return null;
+    return {nl,fr,info};
+  }
+
+  window.loadFile = function(){
+    const naam = (fileInput.value||'').trim();
+    if(!/^[a-zA-Z0-9]{4}$/.test(naam)) { alert('Geef exact 4 letters/cijfers in.'); return; }
+    const path = 'txt/' + naam + '.txt';
+
+    fetch(path).then(r=>{
+      if(!r.ok) throw new Error('notfound');
+      return r.text();
+    }).then(text=>{
+      const lines = text.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>0);
+      const parsed = lines.map(parseLine).filter(x=>x);
+      if(parsed.length===0){ alert('Bestand bevat geen regels met het verwachte formaat nl:::fr:info'); return; }
+
+      const lim = parseInt(limSel.value,10)||0;
+      let pool = parsed.slice();
+      if(lim>0 && lim < pool.length){ pool = shuffle(pool).slice(0, lim); }
+
+      allSelected = pool.map((w,i)=>Object.assign({},w,{_id:i}));
+      stateByKey = {};
+      allSelected.forEach(w=> stateByKey[w.nl] = {attempts:0,wrongs:0,done:false,pendingRepeat:false,waitingForRetype:false});
+      juist = 0; totaal = 0; gemaakteFouten = [];
+
+      quiz.style.display = 'block';
+      einde.style.display = 'none';
+      antwoord.value = '';
+      antwoord.focus();
+      nieuwWoord();
+    }).catch(err=>{
+      alert('Kon bestand ' + path + ' niet laden.');
+    });
+  };
+
+  function pickActivePool(){ return allSelected.filter(w=> !stateByKey[w.nl].done); }
+
+  function nieuwWoord(){
+    const active = pickActivePool();
+    if(active.length===0) return toonEinde();
+    huidige = active[Math.floor(Math.random()*active.length)];
+    const info = huidige.info? ' ('+escapeHtml(huidige.info)+')' : '';
+    vraagNL.innerHTML = '<b>'+escapeHtml(huidige.nl)+'</b>' + info;
+    resultaat.innerHTML = '';
+    antwoord.value = '';
+    antwoord.focus();
+    updateScore();
+  }
+
+  function controleer(){
+    if(!huidige) return;
+    const key = huidige.nl;
+    const st = stateByKey[key];
+    const given = (antwoord.value||'').trim();
+    if(given.length===0) return;
+
+    if(st.waitingForRetype){
+      if(norm(given) === norm(huidige.fr)){
+        st.attempts++;
+        resultaat.innerHTML = '<span class="correct">Juist — je hebt het overgetypt.</span>';
+        speak(huidige.fr);
+        updateScore();
+        st.waitingForRetype = false;
+        setTimeout(nieuwWoord,700);
+      } else {
+        st.wrongs++; st.attempts++;
+        resultaat.innerHTML = '<span class="wrong">Nog fout. Typ exact over: <b>'+escapeHtml(huidige.fr)+'</b></span>';
+        speak(huidige.fr);
+        updateScore();
+        st.waitingForRetype = true;
+        gemaakteFouten.push(huidige.nl + ':::' + huidige.fr + ':::' + (huidige.info||''));
+      }
+      return;
+    }
+
+    totaal++;
+    if(norm(given) === norm(huidige.fr)){
+      juist++;
+      st.attempts++;
+      st.done = true;
+      resultaat.innerHTML = '<span class="correct">Juist!</span>';
+      speak(huidige.fr);
+      updateScore();
+      setTimeout(nieuwWoord,700);
+    } else {
+      st.wrongs++; st.attempts++;
+      resultaat.innerHTML = '<span class="wrong">Fout. Typ exact over: <b>'+escapeHtml(huidige.fr)+'</b></span>';
+      speak(huidige.fr);
+      st.waitingForRetype = true;
+      updateScore();
+      gemaakteFouten.push(huidige.nl + ':::' + huidige.fr + ':::' + (huidige.info||''));
+    }
+  }
+
+  function updateScore(){ scoreEl.textContent = juist + '/' + totaal; }
+
+  function sendResultMail(bestand, score, totaal, fouten){
+    const now = new Date();
+    const datum = now.getFullYear() + '.' +
+                  String(now.getMonth()+1).padStart(2,'0') + '.' +
+                  String(now.getDate()).padStart(2,'0') + ' ' +
+                  String(now.getHours()).padStart(2,'0') + ':' +
+                  String(now.getMinutes()).padStart(2,'0');
+
+    emailjs.send("service_r012c0s", "template_qo3p4mi", {
+      to_email: "desurstylo@gmail.com",
+      subject: `${bestand} ${score} op ${totaal} - ${datum}`,
+      bestand: bestand,
+      score: score,
+      totaal: totaal,
+      datum: datum,
+      fouten: fouten.join('\n')
+    });
+  }
+
+  // Aangepaste eindfunctie: resultaat kopiëren naar het klembord
+  async function toonEinde(){
+    quiz.style.display = 'none';
+    einde.style.display = 'block';
+
+    const bestand = (fileInput.value||'').trim();
+
+    // Bestaande e-mailverzending behouden
+    sendResultMail(bestand, juist, totaal, gemaakteFouten);
+
+    // Fouten omzetten naar een leesbare lijst
+    const foutenTekst = gemaakteFouten.map(fout => {
+      const delen = fout.split(':::');
+      return delen[0] + ' → ' + delen[1] +
+        (delen[2] ? ' (' + delen[2] + ')' : '');
+    });
+
+    // Bestandsnaam, score en fouten samenvoegen
+    const kopieerTekst = [
+      bestand + ' ' + juist + '/' + totaal,
+      ...foutenTekst
+    ].join('\n');
+
+    let html = '<h3>Eindscore: '+juist+'/'+totaal+'</h3>';
+
+    // Automatisch kopiëren proberen
+    try {
+      await navigator.clipboard.writeText(kopieerTekst);
+      html += '<p>Resultaat automatisch gekopieerd naar het klembord!</p>';
+    } catch (err) {
+      html += '<p>Automatisch kopiëren is niet gelukt. Gebruik de knop hieronder.</p>';
+      html += '<button id="kopieerResultaatBtn" type="button">Kopieer resultaat</button>';
+      html += '<textarea id="kopieerResultaatTekst" readonly style="display:block;width:100%;min-height:120px;"></textarea>';
+    }
+
+    html += '<p><a href="index.html">Terug naar index</a></p>';
+    einde.innerHTML = html;
+
+    // Alternatieve kopieerknop als automatisch kopiëren niet lukt
+    const kopieerBtn = document.getElementById('kopieerResultaatBtn');
+
+    if(kopieerBtn){
+      const tekstveld = document.getElementById('kopieerResultaatTekst');
+      tekstveld.value = kopieerTekst;
+
+      kopieerBtn.addEventListener('click', async function(){
+        try {
+          await navigator.clipboard.writeText(kopieerTekst);
+          kopieerBtn.textContent = 'Gekopieerd!';
+        } catch(err) {
+          tekstveld.focus();
+          tekstveld.select();
+
+          try {
+            document.execCommand('copy');
+            kopieerBtn.textContent = 'Gekopieerd!';
+          } catch(copyErr) {
+            kopieerBtn.textContent = 'Selecteer en kopieer de tekst';
+          }
+        }
+      });
+    }
+  }
+
+  controleerBtn.addEventListener('click', controleer);
+  antwoord.addEventListener('keydown', function(e){ if(e.key==='Enter') controleer(); });
+
+})();
+</script>
+</body>
+</html>
