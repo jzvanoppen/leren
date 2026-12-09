@@ -6,6 +6,6 @@ toujours (altijd>nooit):::ne jamais
 parfois (soms>nooit):::ne jamais
 déjà (al>nog niet):::ne pas encore
 encore (nog>geen meer):::ne plus
-quelque part (ergens>nergens):::nulle part
+quelque part (ergens>nergens):::ne nulle part
 ou (of>noch...noch):::ne ni ni
 et (en>noch...noch):::ne ni ni
