@@ -1,0 +1,11 @@
+quelque chose (iets>niets):::ne rien
+tout (alles>niets):::ne rien
+quelqu’un (iemand>niemand):::ne personne
+tout le monde (iedereen>niemand):::personne ne
+toujours (altijd>nooit):::ne jamais
+parfois (soms>nooit):::ne jamais
+déjà (al>nog niet):::ne pas encore
+encore (nog>geen meer):::ne plus
+quelque part (ergens>nergens):::nulle part
+ou (of>noch...noch):::ne ni ni
+et (en>noch...noch):::ne ni ni
