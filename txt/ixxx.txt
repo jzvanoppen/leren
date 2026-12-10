@@ -1,10 +1,6 @@
-gemoeten:::fallu:::
-gekund:::pu:::
-geleefd:::vécu:::
-gezeten:::assis:::
-geleden:::souffert:::
-gehouden:::tenu:::
-couvrir:::couvert:::
-bedekt:::couvert:::
-geleerd:::appris:::
-gemoeten:::dû:::
+sprookjesachtig:::glamorous
+een verhaal:::a plot
+teleurgesteld:::disappointed
+bewijs bij moord:::forensic evidence
+avontuurlijk:::adventurous
+ondertitels:::subtitles
