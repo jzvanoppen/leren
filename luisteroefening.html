@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luisteren</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      max-width: 520px;
+      margin: 48px auto;
+      padding: 24px;
+      text-align: center;
+      color: #222;
+    }
+    h1 { font-size: 1.7rem; margin-bottom: 28px; }
+    label { display: block; text-align: left; margin: 16px 0 6px; }
+    input, select, button {
+      width: 100%;
+      padding: 13px;
+      font-size: 1.05rem;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+    }
+    button { cursor: pointer; border: 0; background: #2457c5; color: white; }
+    button:disabled { opacity: .45; cursor: default; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    #playBtn { grid-column: 1 / -1; }
+    #pauseBtn { background: #555; }
+    #restartBtn { background: #16834a; }
+    #status { min-height: 1.5em; margin-top: 20px; color: #555; }
+    .note { font-size: .85rem; color: #666; margin-top: 28px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h1>Luisteroefening</h1>
+
+  <label for="filename">Naam van het tekstbestand</label>
+  <input id="filename" type="text" maxlength="40" placeholder="Bijvoorbeeld: taaa"
+         autocomplete="off" spellcheck="false">
+
+  <label for="language">Taal van de tekst</label>
+  <select id="language">
+    <option value="fr-FR">Frans</option>
+    <option value="en-US">Engels</option>
+    <option value="nl-NL">Nederlands</option>
+  </select>
+
+  <div class="controls">
+    <button id="playBtn">▶ Afspelen</button>
+    <button id="pauseBtn" disabled>⏸ Pauzeren</button>
+    <button id="restartBtn" disabled>↻ Opnieuw</button>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <p class="note">Plaats je tekstbestanden in de map <b>txt</b> en gebruik de extensie <b>.txt</b>.</p>
+
+<script>
+(() => {
+  const filename = document.getElementById('filename');
+  const language = document.getElementById('language');
+  const playBtn = document.getElementById('playBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const restartBtn = document.getElementById('restartBtn');
+  const status = document.getElementById('status');
+
+  let textToRead = '';
+  let utterance = null;
+  let voices = [];
+
+  function loadVoices() {
+    voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  }
+  loadVoices();
+  if ('speechSynthesis' in window) {
+    speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function chooseVoice(lang) {
+    loadVoices();
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matching = voices.filter(v => v.lang.toLowerCase().startsWith(prefix));
+    // Prefer a voice marked as the browser's default, otherwise the first matching voice.
+    return matching.find(v => v.default) || matching[0] || null;
+  }
+
+  function updateButtons(active) {
+    pauseBtn.disabled = !active;
+    restartBtn.disabled = !textToRead;
+  }
+
+  async function loadText() {
+    const name = filename.value.trim();
+    if (!/^[a-zA-Z0-9_-]+$/.test(name)) {
+      throw new Error('Vul een geldige bestandsnaam in, bijvoorbeeld taaa.');
+    }
+    const response = await fetch('txt/' + encodeURIComponent(name) + '.txt', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Bestand niet gevonden: txt/' + name + '.txt');
+    const text = (await response.text()).replace(/^\uFEFF/, '').trim();
+    if (!text) throw new Error('Dit tekstbestand is leeg.');
+    return text;
+  }
+
+  function startReading() {
+    if (!textToRead) return;
+    speechSynthesis.cancel();
+
+    const lang = language.value;
+    utterance = new SpeechSynthesisUtterance(textToRead);
+    utterance.lang = lang;
+    utterance.rate = 0.92;
+    utterance.pitch = 1;
+
+    const voice = chooseVoice(lang);
+    if (voice) utterance.voice = voice;
+
+    utterance.onstart = () => {
+      status.textContent = 'Aan het voorlezen…';
+      updateButtons(true);
+      pauseBtn.textContent = '⏸ Pauzeren';
+    };
+    utterance.onend = () => {
+      status.textContent = 'Klaar! Druk op Opnieuw om nog eens te luisteren.';
+      updateButtons(false);
+      pauseBtn.textContent = '⏸ Pauzeren';
+    };
+    utterance.onerror = (event) => {
+      if (event.error !== 'canceled' && event.error !== 'interrupted') {
+        status.textContent = 'Het voorlezen is niet gelukt. Probeer opnieuw.';
+      }
+      updateButtons(false);
+    };
+
+    speechSynthesis.speak(utterance);
+  }
+
+  playBtn.addEventListener('click', async () => {
+    if (!('speechSynthesis' in window)) {
+      status.textContent = 'Je browser ondersteunt geen spraakfunctie.';
+      return;
+    }
+
+    if (speechSynthesis.paused) {
+      speechSynthesis.resume();
+      status.textContent = 'Verder aan het voorlezen…';
+      pauseBtn.textContent = '⏸ Pauzeren';
+      return;
+    }
+
+    if (speechSynthesis.speaking) return;
+
+    playBtn.disabled = true;
+    status.textContent = 'Tekstbestand laden…';
+    try {
+      textToRead = await loadText();
+      startReading();
+    } catch (error) {
+      status.textContent = error.message;
+      updateButtons(false);
+    } finally {
+      playBtn.disabled = false;
+    }
+  });
+
+  pauseBtn.addEventListener('click', () => {
+    if (!speechSynthesis.speaking && !speechSynthesis.paused) return;
+    if (speechSynthesis.paused) {
+      speechSynthesis.resume();
+      pauseBtn.textContent = '⏸ Pauzeren';
+      status.textContent = 'Verder aan het voorlezen…';
+    } else {
+      speechSynthesis.pause();
+      pauseBtn.textContent = '▶ Verder';
+      status.textContent = 'Gepauzeerd.';
+    }
+  });
+
+  restartBtn.addEventListener('click', () => {
+    if (!textToRead) return;
+    startReading();
+  });
+
+  language.addEventListener('change', () => {
+    if (textToRead) {
+      speechSynthesis.cancel();
+      status.textContent = 'Taal gewijzigd. Druk op Afspelen.';
+      updateButtons(false);
+    }
+  });
+
+  window.addEventListener('beforeunload', () => speechSynthesis.cancel());
+})();
+</script>
+</body>
+</html>
